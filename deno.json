@@ -1,0 +1,10 @@
+{
+  "tasks": { "style": "deno fmt --check && deno lint" },
+  "exclude": ["site/redsky/", ".work/", "node_modules/", "outround.md"],
+  "fmt": {
+    "include": ["site/*.js", "checks/", "tools/", "deno.json"],
+    "lineWidth": 110,
+    "singleQuote": true
+  },
+  "lint": { "include": ["site/*.js", "checks/", "tools/"] }
+}

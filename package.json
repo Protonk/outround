@@ -1,0 +1,11 @@
+{
+  "name": "outround",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node tools/prepare.mjs",
+    "test": "node checks/letters.mjs && node checks/ground.mjs",
+    "browser": "node checks/browser.cjs"
+  }
+}
