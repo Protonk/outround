@@ -158,6 +158,27 @@ export function read(source) {
   if (text.slice(at) && text.slice(at) !== ' ' + invitation) return lost('“' + invitation + '”');
   return { ok: true, choices };
 }
+// When a single phrase is unfamiliar, try the finite alternatives at its
+// boundary. A proposal must make the entire remaining letter readable.
+export function repairs(source, issue) {
+  if (!issue.key) return [];
+  const text = normalize(source);
+  const { key, at } = issue;
+  const next = tokens[tokens.findIndex((token) => token.key === key) + 1];
+  const stops = next === ' ' ? lexicon.shore.map((s) => ' ' + s.text) : [next];
+  for (const stop of stops) {
+    const end = text.indexOf(stop, at);
+    if (end < 0) continue;
+    const result = [];
+    for (const id of options({}, key)) {
+      const replacement = prefix(key, id) + phrase(key, id) + suffix(key, id);
+      const parsed = read(text.slice(0, at) + replacement + text.slice(end));
+      if (parsed.ok) result.push({ replacement, passage: print(parsed.choices) });
+    }
+    if (result.length) return result;
+  }
+  return [];
+}
 export function bookmark(c, open = false) {
   if (!valid(c)) throw RangeError('Invalid letter');
   return '#1/' + keys.map((k) => c[k]).join('/') + (open ? '/again' : '');

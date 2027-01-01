@@ -97,6 +97,8 @@ async function exchange(b) {
   await p.fill('#passage', passage.replace('standing', 'hovering'));
   await p.click('#accept');
   assert.match(await p.innerText('#problem'), /hovering/);
+  await p.locator('#repairs button').filter({ hasText: 'sitting' }).click();
+  assert.match(await p.inputValue('#passage'), /I am sitting/);
   await p.keyboard.press('Escape');
   assert.equal(await p.innerText('[data-key=posture]'), 'standing');
   await pick(p, 'posture', 'sitting');

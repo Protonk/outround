@@ -10,6 +10,7 @@ import {
   phrase,
   print,
   read,
+  repairs,
   restore,
   suffix,
 } from './letter.js';
@@ -148,8 +149,13 @@ byId('rules').onclick = (e) => {
   e.preventDefault();
   byId('words').showModal();
 };
-byId('bring').onclick = () => {
+function clearProblem() {
   byId('problem').textContent = '';
+  byId('repairs').replaceChildren();
+}
+byId('passage').oninput = clearProblem;
+byId('bring').onclick = () => {
+  clearProblem();
   inbox.showModal();
   byId('passage').select();
 };
@@ -159,7 +165,17 @@ byId('read').onsubmit = (e) => {
   const field = byId('passage');
   const result = read(field.value);
   if (!result.ok) {
+    clearProblem();
     byId('problem').textContent = result.problem;
+    for (const { replacement, passage } of repairs(field.value, result)) {
+      byId('repairs').append(button(replacement, () => {
+        field.value = passage;
+        clearProblem();
+        field.focus();
+        const at = passage.indexOf(replacement);
+        field.setSelectionRange(at, at + replacement.length);
+      }));
+    }
     field.focus();
     field.setSelectionRange(
       result.offset,

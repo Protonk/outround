@@ -5,7 +5,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "build": "node tools/prepare.mjs",
-    "test": "node checks/pages.mjs && node checks/letters.mjs && node checks/ground.mjs",
+    "test": "node checks/pages.mjs && node checks/letters.mjs && node checks/ground.mjs && node checks/plates.mjs",
     "browser": "node checks/browser.cjs"
   }
 }

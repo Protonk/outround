@@ -9,6 +9,7 @@ import {
   prospects,
   read,
   readings,
+  repairs,
   restore,
 } from '../site/letter.js';
 import { gaps } from '../site/places.js';
@@ -81,4 +82,21 @@ for (const key of keys) {
 console.log(seen.size, 'readings across', places.size, 'prospects', counts);
 if (process.argv.includes('--ledger')) {
   console.table([...places].map(([place, { open, awaiting }]) => ({ place, open, ...awaiting })));
+}
+
+for (
+  const phrase of [
+    'sitting',
+    'among the rocks',
+    'at my back',
+    'sure is warm',
+    'a little mist',
+    'the trees recede into the distance',
+    'the mountains rise beyond the water',
+    'an hour',
+    'a little less',
+  ]
+) {
+  const bad = print(first).replace(phrase, 'something else');
+  assert(repairs(bad, read(bad)).some((option) => option.passage === print(first)), phrase);
 }
