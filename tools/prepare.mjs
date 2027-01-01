@@ -45,7 +45,7 @@ for (
     'optics.js',
     'gpu.js',
     'painter.js',
-    'soundings/index.js',
+    ...(process.argv.includes('--web') ? [] : ['soundings/index.js']),
     'vendor/LICENSE',
   ]
 ) borrow(path);

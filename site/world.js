@@ -10,7 +10,9 @@ import { resolve } from './places.js';
 export function assemble(c) {
   const visit = resolve(c);
   const { place, shore, seat, wanted } = visit;
-  if (!place) throw Error('Unfurnished visit to ' + wanted.locality + ' (' + visit.missing.join(', ') + ')');
+  if (visit.missing.length) {
+    throw Error('Unfurnished visit to ' + wanted.locality + ' (' + visit.missing.join(', ') + ')');
+  }
   const { seed, seaLevel, fetch, datum, eye } = seat;
   const { liquid, ...forcing } = wanted.air;
   const pool = new Pool(shore);

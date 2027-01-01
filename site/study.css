@@ -1,0 +1,14 @@
+#study { margin: auto; max-width: 80rem; padding-block: 2rem }
+#study h1 { font-size: 2em; margin-bottom: .5em }
+#inputs, .accounts, .pair { display: grid; gap: 1em; margin-block: 1.4rem }
+#inputs { grid-template-columns: repeat(auto-fit,minmax(min(12rem, 100%),1fr)) }
+select { display: block; font: inherit; min-height: 44px; width: 100%; margin-top: .3em }
+button:disabled { color: var(--muted); opacity: .55; cursor: default; text-decoration: none }
+#report { font-style: italic; min-height: 1.5em }
+.pair, .accounts { grid-template-columns: repeat(auto-fit,minmax(min(24rem, 100%),1fr)) }
+.pair { margin: .6rem 0 1rem }
+.pair img { width: 100% }
+figure { margin: .5rem 0 1.8rem }
+figcaption { font-style: italic }
+summary { color: var(--blue); cursor: pointer }
+pre { overflow: auto; font: .84rem/1.55 monospace; max-height: 40em; background: #f0f2ef; padding: .8rem }

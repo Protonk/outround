@@ -11,11 +11,12 @@ import {
   print,
   read,
   restore,
+  suffix,
 } from './letter.js';
 import { gaps } from './places.js';
 import { enter } from './paint.js';
 import { answer } from './world.js';
-import { paintStep } from './redsky/lib/simulation.js';
+import { paintStep, tick as tickSeconds } from './redsky/lib/simulation.js';
 
 const byId = (id) => document.getElementById(id);
 const all = new URLSearchParams(location.search).has('all');
@@ -23,10 +24,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pick = byId('pick'), inbox = byId('inbox'), letter = byId('letter'), frame = byId('frame');
 const fields = new Map();
 let c = { ...first };
-const sure = document.createElement('span'), spoken = document.createElement('span');
+const sure = document.createElement('span');
 sure.className = 'sure';
-sure.setAttribute('aria-hidden', 'true');
-spoken.className = 'spoken';
+
 function button(text, fn) {
   const el = document.createElement('button');
   el.type = 'button';
@@ -39,10 +39,11 @@ again.id = 'again';
 
 for (const line of paragraphs(c)) {
   const p = document.createElement('p');
+  let previousKey;
   for (const { key, text } of line) {
     if (!key) {
       // Keep punctuation with the last word across a narrow line break.
-      if (/^[.,]/.test(text) && !['left', 'right'].includes([...fields.keys()].at(-1))) {
+      if (/^[.,]/.test(text) && !['left', 'right', 'air'].includes(previousKey)) {
         const group = document.createElement('span');
         group.className = 'joined';
         group.append(p.lastChild, text[0]);
@@ -50,7 +51,8 @@ for (const line of paragraphs(c)) {
       } else p.append(text);
       continue;
     }
-    if (key === 'warmth') p.append(spoken, sure, 'is ');
+    previousKey = key;
+    if (key === 'warmth') p.append(sure, 'is ');
     const field = document.createElement('span');
     fields.set(key, field);
     p.append(field);
@@ -71,11 +73,12 @@ function available(key) {
 function compose(next) {
   c = next;
   letter.classList.toggle('mild', c.warmth === 'mild');
-  spoken.textContent = c.warmth === 'mild' ? '' : 'sure ';
+  sure.textContent = c.warmth === 'mild' ? '' : 'sure\u00a0';
+  sure.setAttribute('aria-hidden', String(c.warmth === 'mild'));
   for (const [key, field] of fields) {
     const text = phrase(key, c[key]);
     if (available(key).length < 2) {
-      field.textContent = text;
+      field.textContent = text + suffix(key, c[key]);
       continue;
     }
     const split = ['left', 'right'].includes(key) ? text.indexOf(' ', 4) : -1;
@@ -85,8 +88,9 @@ function compose(next) {
     el.dataset.key = key;
     el.setAttribute('aria-label', names[key] + ', ' + part);
     el.setAttribute('aria-haspopup', 'dialog');
-    field.replaceChildren(el, text.slice(part.length));
+    field.replaceChildren(el, text.slice(part.length) + suffix(key, c[key]));
   }
+  byId('status').replaceChildren();
   byId('notice').replaceChildren();
   const missing = gaps(c);
   again.disabled = !!missing.length;
@@ -113,7 +117,7 @@ function offer(key, anchor) {
       const swap = key === 'left' && c.right === id;
       edit(choose(c, key, id));
       fields.get(key).querySelector('button')?.focus({ preventScroll: true });
-      if (swap) byId('notice').textContent = 'The two sides have traded places.';
+      if (swap) byId('status').textContent = 'The two sides have traded places.';
     });
     option.dataset.id = id;
     option.setAttribute('aria-pressed', String(c[key] === id));
@@ -173,7 +177,7 @@ byId('copy').onclick = async () => {
   const passage = print(c);
   try {
     await navigator.clipboard.writeText(passage);
-    byId('notice').textContent = 'Passage copied.';
+    byId('status').textContent = 'Passage copied.';
   } catch {
     byId('passage').value = passage;
     byId('bring').click();
@@ -221,7 +225,7 @@ function tick(now) {
       return;
     }
     const { world, wanted } = active.visit;
-    if (world.ticks === Math.round(wanted.notice * 30)) {
+    if (world.ticks === Math.round(wanted.notice / tickSeconds)) {
       byId('elapsed').textContent = 'Perhaps ' + phrase('duration', c.duration) + '. Perhaps ' +
         phrase('nearly', c.nearly) + '.';
     }
@@ -301,7 +305,8 @@ function route() {
   leave();
   const mark = restore(location.hash);
   if (!mark) {
-    byId('notice').textContent = 'I couldn’t read that bookmark. Your last letter is here.';
+    compose(c);
+    byId('status').textContent = 'I couldn’t read that bookmark. Your last letter is here.';
     return;
   }
   compose(mark.choices);

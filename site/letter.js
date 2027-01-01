@@ -10,7 +10,12 @@ export const words = {
   },
   sun: { ahead: 'in front of me', overhead: 'overhead', behind: 'at my back' },
   warmth: { warm: 'warm', mild: 'mild', cold: 'cold' },
-  air: { fog: 'fog', mist: 'a little mist', breeze: 'a stiff breeze', calm: 'a languid calm' },
+  air: {
+    fog: 'fog',
+    mist: 'a little mist',
+    breeze: ['a stiff breeze', 'a stiff breeze in the air'],
+    calm: 'a languid calm',
+  },
   left: {
     trees: 'the trees recede into the distance',
     mountains: 'the mountains fade into the distance',
@@ -85,23 +90,26 @@ export const invitation = 'I should like to see it again.';
 const slot = (key) => ({ key });
 const lines = [
   ['I am ', slot('posture'), ' ', slot('shore'), ', with the sun ', slot('sun'), '.'],
-  ['It ', slot('warmth'), ' out. There is ', slot('air'), ' in the air.'],
+  ['It ', slot('warmth'), ' out. There is ', slot('air'), '.'],
   ['To my left ', slot('left'), '. To my right ', slot('right'), '.'],
   ["I couldn't say how long I lingered. Perhaps ", slot('duration'), '. Perhaps ', slot('nearly'), '.'],
 ];
 const prefix = (key, id) => key === 'warmth' ? (id === 'mild' ? 'is ' : 'sure is ') : '';
+export const suffix = (key, id) => key === 'air' && id !== 'breeze' ? ' in the air' : '';
 export function paragraphs(c) {
   return lines.map((line) =>
     line.map((part) => {
       if (typeof part === 'string') return { text: part };
       const { key } = part;
-      return { key, before: prefix(key, c[key]), text: phrase(key, c[key]) };
+      return { key, before: prefix(key, c[key]), text: phrase(key, c[key]), after: suffix(key, c[key]) };
     })
   );
 }
 export function print(c) {
   return [
-    ...paragraphs(c).map((line) => line.map(({ before = '', text }) => before + text).join('')),
+    ...paragraphs(c).map((line) =>
+      line.map(({ before = '', text, after = '' }) => before + text + after).join('')
+    ),
     invitation,
   ].join('\n\n');
 }
@@ -111,7 +119,7 @@ const lexicon = Object.fromEntries(
   keys.map((key) => [
     key,
     Object.keys(words[key]).flatMap((id) =>
-      forms(key, id).map((form) => ({ id, text: prefix(key, id) + form }))
+      forms(key, id).map((form) => ({ id, text: prefix(key, id) + form + suffix(key, id) }))
     ).sort((a, b) => b.text.length - a.text.length),
   ]),
 );
@@ -130,7 +138,7 @@ export function read(source) {
       key,
       at,
       offset,
-      problem: 'After “' + before.slice(-36).trim() + '” I expected ' + expect +
+      problem: (before ? 'After “' + before.slice(-36).trim() + '” I expected ' : 'I expected ') + expect +
         '. I found ' + (text.slice(at) ? '“' + text.slice(at, at + 34) + '”.' : 'the end of the letter.'),
     };
   }

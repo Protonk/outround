@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspect a prospect · outround</title>
+  <link rel="icon" href="tide.svg">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="study.css">
+  <script type="module" src="study.js"></script>
+</head>
+<body>
+  <main id="study">
+    <h1>Inspect a prospect</h1>
+    <p><a id="letter-link" href="./?all">Read the letter</a> · The address keeps this reading. Each view starts at the same instant.</p>
+    <div id="inputs"></div>
+    <div class="actions">
+      <button id="look">Take a look</button>
+      <button id="step" disabled>One exposure</button>
+      <button id="second" disabled>One second</button>
+      <button id="keep" disabled>Keep this pair</button>
+    </div>
+    <p id="report" role="status"></p>
+    <div id="pairs"></div>
+    <div class="accounts">
+      <details open><summary>Ground and obligations</summary><pre id="ground"></pre></details>
+      <details open><summary>World and sightline</summary><pre id="result"></pre></details>
+    </div>
+  </main>
+</body>
+</html>

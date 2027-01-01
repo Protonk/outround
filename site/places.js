@@ -39,7 +39,7 @@ export function gaps(c) {
 export function resolve(c) {
   const wanted = request(c);
   const missing = gaps(c);
-  if (missing.length) return { wanted, missing };
+  if (!places[wanted.locality]) return { wanted, missing };
   const place = places[wanted.locality];
   const shore = place.ground(place.seed);
   const support = shore.height(0, 0);

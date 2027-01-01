@@ -1,0 +1,381 @@
+{
+  "engine": "webkit",
+  "version": "26.5",
+  "exposures": 0,
+  "letter": "I am standing among the rocks, with the sun at my back.\n\nIt sure is warm out. There is a little mist in the air.\n\nTo my left the trees recede into the distance. To my right the mountains rise beyond the water.\n\nI couldn't say how long I lingered. Perhaps an hour. Perhaps a little less.\n\nI should like to see it again.",
+  "mark": "#1/standing/rocks/behind/warm/mist/trees/mountains/hour/less",
+  "ground": {
+    "wanted": {
+      "edition": 1,
+      "locality": "rocks-trees-mountains",
+      "land": {
+        "shore": "rocks",
+        "left": "trees",
+        "right": "mountains"
+      },
+      "support": "dry ground at the station",
+      "eyeAboveGround": 1.6,
+      "gaze": [
+        0,
+        0,
+        1
+      ],
+      "solar": {
+        "latitude": 0,
+        "elevation": 16,
+        "bearing": 3.141592653589793
+      },
+      "air": {
+        "temperature": 24,
+        "wind": 2,
+        "humidity": 0,
+        "liquid": 0.042
+      },
+      "water": {
+        "basin": "closed",
+        "exchange": false
+      },
+      "start": 0,
+      "notice": 2700
+    },
+    "missing": [],
+    "seat": {
+      "source": "redsky/shore.js + redsky/firs.js",
+      "seed": 61,
+      "station": [
+        0,
+        0
+      ],
+      "support": 0.14599664920419456,
+      "datum": 0.05548305897774002,
+      "eye": 1.7459966492041947,
+      "gaze": [
+        0,
+        0,
+        1
+      ],
+      "seaLevel": -0.31,
+      "fetch": 14000
+    },
+    "readings": {
+      "rest": {
+        "dryAtRest": true,
+        "patch": {
+          "x": [
+            -1,
+            1
+          ],
+          "z": [
+            0,
+            0.8
+          ],
+          "spacing": 0.05,
+          "low": -0.15845375182487947,
+          "high": 0.4254093161010178,
+          "spread": 0.5838630679258973,
+          "candidate": false
+        }
+      },
+      "basin": {
+        "shift": [
+          0,
+          0
+        ],
+        "wet": 972,
+        "area": 6.2208000000000006,
+        "volume": 1.0764279477397716,
+        "components": [
+          971,
+          1
+        ],
+        "spill": {
+          "result": "contained",
+          "edge": null,
+          "step": 0.04,
+          "area": 6.7504
+        }
+      },
+      "sightline": {
+        "target": [
+          0,
+          -0.31,
+          7
+        ],
+        "spacing": 0.005,
+        "gap": 0.10759233888805064,
+        "at": [
+          0,
+          0.2080180700840828,
+          4.87
+        ],
+        "firstHit": null,
+        "minimumAboveGround": 1.2464101538890353
+      }
+    }
+  },
+  "answer": {
+    "ticks": 0,
+    "clocks": {
+      "weather": 0,
+      "trees": 0,
+      "pool": 0,
+      "sea": 0,
+      "sun": 0,
+      "paint": 0
+    },
+    "sun": {
+      "angle": 16,
+      "vector": [
+        1.1772060590738186e-16,
+        0.27563735581699916,
+        -0.9612616959383189
+      ]
+    },
+    "weather": {
+      "time": 56,
+      "wind": [
+        1.8939238961784528,
+        -0.9555144931775983
+      ]
+    },
+    "sea": {
+      "height": 0.16547782854745588,
+      "u": 0.06582852733235355,
+      "w": -0.15789701863919964
+    },
+    "pool": {
+      "volume": 1.0764279477397718,
+      "initial": 1.0764279477397716,
+      "incoming": 0,
+      "outgoing": 0,
+      "dosed": 0,
+      "error": 2.220446049250313e-16,
+      "range": [
+        -0.000005257780488146172,
+        0.000008384738664680245
+      ]
+    },
+    "paintStep": 0.06666666666666667,
+    "rates": {
+      "weather": 1,
+      "trees": 1,
+      "pool": 1,
+      "sea": 0.35,
+      "sun": 1,
+      "paint": 1
+    },
+    "seat": {
+      "source": "redsky/shore.js + redsky/firs.js",
+      "seed": 61,
+      "station": [
+        0,
+        0
+      ],
+      "support": 0.14599664920419456,
+      "datum": 0.05548305897774002,
+      "eye": 1.7459966492041947,
+      "gaze": [
+        0,
+        0,
+        1
+      ],
+      "seaLevel": -0.31,
+      "fetch": 14000
+    },
+    "seed": 61,
+    "view": {
+      "field": 1.16,
+      "minWidth": 1.12,
+      "horizon": 0.51,
+      "portraitShift": 0,
+      "portraitLift": 0,
+      "eye": 1.7459966492041947
+    },
+    "latitude": 0,
+    "bearing": 3.141592653589793,
+    "forcing": {
+      "wind": 2,
+      "humidity": 0,
+      "temperature": 24,
+      "liquid": 0.042,
+      "exchange": false,
+      "fetch": 14000
+    },
+    "windAtEye": [
+      0.7413438492168223,
+      -0.7312008725035247
+    ],
+    "columnDepth": 0,
+    "coastalAir": {
+      "liquid": 0,
+      "vapor": 14.81919391481794,
+      "supply": 0.0004320965216665072,
+      "sea": 0.0002757700569447494,
+      "parent": 0.0001563264647217578,
+      "sensible": -13.768098138546936,
+      "initial": 14.818761818296322,
+      "residual": -4.73775207433802e-14,
+      "vertical": 0.06116175265150859,
+      "condensed": 0,
+      "evaporated": 0,
+      "divergence": 0.0000026212602372887055,
+      "cfl": 0.17464331945951878,
+      "cooling": 0
+    },
+    "wetCells": 972,
+    "poolShift": [
+      0,
+      0
+    ],
+    "studioC": 19,
+    "prepared": true
+  },
+  "sightline": {
+    "target": [
+      0,
+      -0.31,
+      7
+    ],
+    "u": 0.5,
+    "v": 0.7432015577837678,
+    "radiance": [
+      0.06158447265625,
+      0.052642822265625,
+      0.040496826171875
+    ],
+    "landZ": 9.078125,
+    "water": {
+      "normal": [
+        0.09528923034667969,
+        0.9947582483291626,
+        -0.03709295392036438
+      ],
+      "reflectedDirection": [
+        0.06126205250620842,
+        0.34631359577178955,
+        0.9361163973808289
+      ],
+      "mirrorHit": false,
+      "reflectedLandFraction": 0,
+      "reflection": [
+        0.029347972944378853,
+        0.029997022822499275,
+        0.030881278216838837
+      ],
+      "weight": 0.15433022379875183,
+      "transmittedOrScattered": [
+        0.002918003126978874,
+        0.00483762938529253,
+        0.003883044933900237
+      ],
+      "surfacePoint": [
+        0.007416713982820511,
+        -0.13038897514343262,
+        6.393572807312012
+      ],
+      "roughness": 0.03023672103881836,
+      "fog": {
+        "added": [
+          0.01799716427922249,
+          0.01569223962724209,
+          0.012665098533034325
+        ],
+        "through": 0.5051975250244141
+      },
+      "glint": [
+        0,
+        0,
+        0
+      ],
+      "foam": {
+        "radiance": [
+          0.061613403260707855,
+          0.05265377089381218,
+          0.04049896076321602
+        ],
+        "fraction": 1
+      }
+    },
+    "fog": {
+      "added": [
+        0,
+        0,
+        0
+      ],
+      "through": 1,
+      "metres": 6.663231372833252
+    }
+  },
+  "pool": {
+    "target": [
+      0,
+      0,
+      3.8
+    ],
+    "u": 0.5,
+    "v": 0.8860972434673764,
+    "radiance": [
+      0.00760650634765625,
+      0.005889892578125,
+      0.004230499267578125
+    ],
+    "landZ": 4.25,
+    "water": {
+      "normal": [
+        0.0050623067654669285,
+        0.9999869465827942,
+        -0.0006469982326962054
+      ],
+      "reflectedDirection": [
+        0.00529458187520504,
+        0.419437974691391,
+        0.9077684879302979
+      ],
+      "mirrorHit": false,
+      "reflectedLandFraction": 0,
+      "reflection": [
+        0.023294959217309952,
+        0.02529955469071865,
+        0.0281765665858984
+      ],
+      "weight": 0.08880722522735596,
+      "transmittedOrScattered": [
+        0.006078974809497595,
+        0.004000810906291008,
+        0.0018974083941429853
+      ],
+      "bedHit": [
+        0.004004551097750664,
+        -0.21732012927532196,
+        3.9938364028930664
+      ],
+      "focus": 1.0032896995544434,
+      "depth": 0.21731917560100555,
+      "surfacePoint": [
+        0.004398079589009285,
+        -9.5367431640625e-7,
+        3.7913613319396973
+      ],
+      "pathLength": 0.2970263957977295,
+      "fog": {
+        "added": [
+          0.017332065850496292,
+          0.015179461799561977,
+          0.012376745231449604
+        ],
+        "through": 0.5378997921943665
+      }
+    },
+    "fog": {
+      "added": [
+        0,
+        0,
+        0
+      ],
+      "through": 1,
+      "metres": 4.1740803718566895
+    }
+  },
+  "bedError": 0.0003173998057083016,
+  "strokes": 86033
+}

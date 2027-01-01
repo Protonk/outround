@@ -41,7 +41,8 @@ header { padding: clamp(1.6rem, 6svh, 5rem) 0 clamp(1.5rem, 4svh, 3.2rem); text-
   line-height: 1.7;
   text-wrap: pretty;
 }
-p + p { margin-top: .85em }
+p:empty { margin: 0 }
+p + p:not(:empty) { margin-top: .85em }
 .joined { white-space: nowrap }
 .word {
   vertical-align: baseline; position: relative; min-height: 0;
@@ -52,18 +53,17 @@ p + p { margin-top: .85em }
 .word::before { position: absolute; content: ""; inset: calc((100% - 44px) / 2) -.12em }
 .word:hover, .word:focus-visible { text-decoration-style: solid }
 .sure {
-  display: inline-grid; grid-template-columns: 1fr; vertical-align: bottom;
-  transition: grid-template-columns .8s ease, opacity 1.2s ease .36s;
+  display: inline-block; max-width: 2.3em; overflow: hidden; white-space: pre; vertical-align: bottom;
+  transition: max-width .8s ease, opacity 1.2s ease .36s;
 }
-.sure::before { content: "sure\00a0"; overflow: hidden }
+.mild .sure::before { content: "sure\00a0" }
 .mild .sure {
-  grid-template-columns: 0fr; opacity: 0;
-  transition: opacity 3.6s ease-in-out, grid-template-columns 1.55s cubic-bezier(.38,0,.22,1) 2.55s;
+  max-width: 0; opacity: 0;
+  transition: opacity 3.6s ease-in-out, max-width 1.55s cubic-bezier(.38,0,.22,1) 2.55s;
 }
-.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre }
 #again { display: block; font-style: italic; font-size: 1.11em; margin: 1.12em 0 0; text-decoration-thickness: 1px }
-#notice, #elapsed { font-size: 1.05rem; line-height: 1.5; color: var(--muted) }
-#notice:not(:empty), #elapsed:not(:empty) { margin-top: 1rem }
+#status, #notice, #elapsed { font-size: 1.05rem; line-height: 1.5; color: var(--muted) }
+#status:not(:empty), #notice:not(:empty), #elapsed:not(:empty) { margin-top: 1rem }
 nav, .actions { display: flex; flex-wrap: wrap; gap: 0 1.5em; align-items: baseline }
 nav { border-top: 1px solid var(--rule); margin-top: clamp(1.6rem, 5.5svh, 4rem); padding-top: .6em; font-size: 1.06rem }
 footer a { display: inline-flex; min-height: 44px; align-items: center; color: var(--muted); font-style: italic }
