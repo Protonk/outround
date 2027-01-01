@@ -1,0 +1,104 @@
+:root {
+  --ink: #1c2630;
+  --paper: #fffefa;
+  --blue: #174e73;
+  --muted: #52616a;
+  --rule: #cbd3d3;
+  --gutter: clamp(1.2rem, 5vw, 2.6rem);
+  background: var(--paper);
+  color: var(--ink);
+  font: 100% Georgia, "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+body, h1, h2, p, button { margin: 0 }
+[hidden] { display: none !important }
+h1, h2 { font-weight: normal; line-height: 1.06 }
+h1 { font-size: clamp(2.65rem, 7vw, 4rem); letter-spacing: -.043em }
+h1 i { font-size: .89em }
+h2 { font-size: 1.65em; letter-spacing: -.025em; margin-bottom: .75em }
+a, button {
+  font: inherit;
+  color: var(--blue);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: .055em;
+  text-underline-offset: .19em;
+  text-decoration-color: #8ba6b5;
+  touch-action: manipulation;
+}
+button { min-height: 44px }
+a:hover, button:hover, button:focus-visible { color: #173042; text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid #277eae; outline-offset: 3px }
+main { padding-inline: var(--gutter) }
+#desk { max-width: 39rem; margin-inline: auto; padding-bottom: 2rem }
+header { padding: clamp(1.6rem, 6svh, 5rem) 0 clamp(1.5rem, 4svh, 3.2rem); text-align: center }
+.tide { display: block; margin: clamp(1rem, 3svh, 2rem) auto 0 }
+#letter {
+  font-size: clamp(1.2rem, 1.045rem + .6vw, 1.45rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+p:empty { margin: 0 }
+p + p:not(:empty) { margin-top: .85em }
+.joined { white-space: nowrap }
+.word {
+  vertical-align: baseline; position: relative; min-height: 0;
+  line-height: inherit; padding: 0; text-decoration-style: dotted;
+  text-decoration-color: #5381a0; text-underline-offset: .18em;
+  -webkit-user-select: text; user-select: text;
+}
+.word::before { position: absolute; content: ""; inset: calc((100% - 44px) / 2) -.12em }
+.word:hover, .word:focus-visible { text-decoration-style: solid }
+.sure {
+  display: inline-block; max-width: 2.3em; overflow: hidden; white-space: pre; vertical-align: bottom;
+  transition: max-width .8s ease, opacity 1.2s ease .36s;
+}
+.mild .sure::before { content: "sure\00a0" }
+.mild .sure {
+  max-width: 0; opacity: 0;
+  transition: opacity 3.6s ease-in-out, max-width 1.55s cubic-bezier(.38,0,.22,1) 2.55s;
+}
+#again { display: block; font-style: italic; font-size: 1.11em; margin: 1.12em 0 0; text-decoration-thickness: 1px }
+#status, #notice, #elapsed { font-size: 1.05rem; line-height: 1.5; color: var(--muted) }
+#status:not(:empty), #notice:not(:empty), #elapsed:not(:empty) { margin-top: 1rem }
+nav, .actions { display: flex; flex-wrap: wrap; gap: 0 1.5em; align-items: baseline }
+nav { border-top: 1px solid var(--rule); margin-top: clamp(1.6rem, 5.5svh, 4rem); padding-top: .6em; font-size: 1.06rem }
+footer a { display: inline-flex; min-height: 44px; align-items: center; color: var(--muted); font-style: italic }
+#visit { max-width: min(75rem, 123svh); margin: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 1rem; box-sizing: border-box }
+#visit nav { margin-top: .35em; padding-top: .25em; border: 0; justify-content: space-between }
+#frame { aspect-ratio: 8/5; background: #eeede6; display: grid; place-items: center; font-style: italic }
+canvas { display: block; width: 100%; height: auto }
+dialog {
+  color: inherit; background: var(--paper); padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--rule); width: min(33rem, 90vw); box-sizing: border-box;
+  box-shadow: 0 .8rem 3rem #1226381c; max-height: 86svh;
+  font-size: 1.1rem; line-height: 1.5;
+}
+dialog::backdrop { background: #12283935 }
+#pick { width: max-content; max-width: 92vw; padding: .7rem; margin: 0; position: fixed }
+#pick::backdrop { background: #12283909 }
+#pick h2 { font-size: 1em; font-style: italic; color: var(--muted); margin: .55rem .8rem }
+#pick button { display: block; text-align: left; padding: .4em .8rem; text-decoration: none; width: 100% }
+#pick button:hover, #pick button:focus-visible { background: #eaf1f3 }
+#pick [aria-pressed="true"] { color: var(--ink); text-decoration: underline }
+#pick form { border-top: 1px solid var(--rule); margin-top: .3rem }
+#pick form button { font-size: .92em; font-style: italic }
+#words form { text-align: right; font-style: italic }
+dt { font-style: italic; margin-top: .75em; color: var(--blue) }
+dd { margin: 0 }
+textarea {
+  width: 100%; font: inherit; padding: .6em; border: 1px solid #93a2ad;
+  box-sizing: border-box; color: inherit; background: white; margin-block: .6em;
+}
+#problem { color: #8c3a20; overflow-wrap: anywhere }
+@media (max-width: 32rem) {
+  #letter { line-height: 1.62 }
+  nav { font-size: 1rem; column-gap: 1em }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .sure, .mild .sure { transition: none }
+}

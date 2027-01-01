@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffefa">
+  <title>Et voilà le tour ; est joué ?</title>
+  <link rel="icon" href="tide.svg">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="door.js"></script>
+</head>
+<body>
+  <main>
+    <section id="desk" aria-labelledby="title">
+      <header>
+        <h1 id="title" lang="fr">Et voilà le tour ;<br><i>est joué ?</i></h1>
+        <img class="tide" alt="" width="84" height="32" src="tide.svg">
+      </header>
+      <noscript>This letter needs JavaScript to read the words and make the painting on your device.</noscript>
+      <article id="letter" aria-label="Your letter"></article>
+      <p id="status" role="status"></p>
+      <p id="notice" role="status"></p>
+      <nav aria-label="Passages">
+        <button id="copy">Copy the passage</button>
+        <button id="bring">Bring a passage</button>
+      </nav>
+      <footer>
+        <a href="#words" id="rules" aria-haspopup="dialog">All the words it knows</a>
+      </footer>
+    </section>
+    <section id="visit" aria-label="The visit" hidden>
+      <div id="frame" aria-busy="true"></div>
+      <p id="elapsed" role="status"></p>
+      <nav aria-label="Visit">
+        <button id="return">Return to the letter</button>
+        <button id="pause">Pause</button>
+      </nav>
+    </section>
+  </main>
+  <dialog id="pick" aria-labelledby="label">
+    <h2 id="label"></h2>
+    <div id="alternatives"></div>
+    <form method="dialog"><button>Cancel</button></form>
+  </dialog>
+  <dialog id="inbox" aria-labelledby="inbox-title">
+    <form id="read">
+      <h2 id="inbox-title">Bring a passage</h2>
+      <label for="passage">Paste a letter or type it here.</label>
+      <textarea id="passage" rows="9" required autofocus spellcheck="false" autocomplete="off" aria-describedby="problem"></textarea>
+      <p role="alert" id="problem"></p>
+      <div class="actions">
+        <button id="accept">Read the letter</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="words" aria-labelledby="words-title">
+    <form method="dialog"><button autofocus>Back to the letter</button></form>
+    <h2 id="words-title">All the words it knows</h2>
+    <p>Machines helped us make this place. Your copy of the book does the reading and your machine does the painting.</p>
+    <p>Touch an underlined phrase to change it. A passage travels as plain text. You can also send the address of the page. Your words stay here until you share them.</p>
+    <p>Four shores and the two sides give us 48 different views. So far we can visit one, among the rocks with trees to the left and mountains to the right. There is room to sit or stand. Here is the whole vocabulary, including the places to come.</p>
+    <dl id="list"></dl>
+    <p>Choose a feature already on the right for the left and they trade places. The two sides must differ. “Sure” leaves when the day turns mild.</p>
+    <p>The shore and the two sides find the place. Posture sets your eye above it. The other words set the sun and the weather. A little less is three quarters of the time, a little longer is five quarters. The visit always begins at the beginning. You may stay as long as you please.</p>
+    <p>We match the sentences above by looking up the phrases in order. Extra spaces, line breaks and curly apostrophes are welcome. The last line is optional. No language model reads your letter. No visit is recorded. The same words in this edition bring back the same morning. The paint may differ.</p>
+    <p>Made with <a href="https://github.com/Protonk/redsky">Red Sky</a>. Read the <a href="https://github.com/Protonk/outround">source</a>.</p>
+    <form method="dialog"><button>Back to the letter</button></form>
+  </dialog>
+</body>
+</html>
